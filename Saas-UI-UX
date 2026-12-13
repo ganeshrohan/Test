@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORMA — Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F7F7F5',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17181C',
+        'light-muted': '#F0F1F4',
+        'light-on-muted': '#525866',
+        'light-secondary-text': '#676E7E',
+        'light-border': '#DEE0E6',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#E7E6FF',
+        'light-on-accent': '#1D00A5',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E6F4F2',
+        'light-on-tertiary-container': '#0F766E',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'dark-background': '#111318',
+        'dark-surface': '#191C23',
+        'dark-on-surface': '#ECEEF4',
+        'dark-muted': '#20242D',
+        'dark-on-muted': '#9299A8',
+        'dark-secondary-text': '#9299A8',
+        'dark-border': '#2B303B',
+        'dark-primary': '#818CF8',
+        'dark-on-primary': '#111318',
+        'dark-accent': '#29294A',
+        'dark-on-accent': '#E2DFFF',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#00201D',
+        'dark-tertiary-container': '#132E2B',
+        'dark-on-tertiary-container': '#5EEAD4',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#111318',
+        'dark-warning-container': '#2D2312',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-error': '#F87171',
+        'dark-on-error': '#111318',
+        'dark-error-container': '#2E1619',
+        'dark-on-error-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    html, body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-accent selection:text-light-on-accent dark:selection:bg-dark-accent dark:selection:text-dark-on-accent">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- A. Persistent Top Navigation Bar (48px) -->
+    <header class="h-12 px-gutter-md bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border flex items-center justify-between gap-gutter-md shrink-0">
+      <div class="flex items-center gap-gutter-12 min-w-0">
+        <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-secondary-text dark:text-dark-secondary-text hover:bg-light-muted dark:hover:bg-dark-muted">
+          <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+
+        <!-- Product Brand -->
+        <a href="#" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-6 h-6 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 3.5H13M3 8H10.5M3 12.5H7.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="label-lg" class="font-body font-semibold text-label-lg tracking-tight text-light-on-surface dark:text-dark-on-surface">FORMA</span>
+        </a>
+
+        <span class="hidden sm:inline text-light-border dark:text-dark-border">/</span>
+
+        <!-- Organization Selector -->
+        <button type="button" class="hidden sm:inline-flex items-center gap-1.5 h-7 px-gutter-sm rounded-sm hover:bg-light-muted dark:hover:bg-dark-muted text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-body font-medium text-label-sm">Northstar Data</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Global Search, Notifications, Theme Toggle & Profile -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" class="hidden md:inline-flex items-center justify-between gap-gutter-lg h-8 px-gutter-12 rounded-sm bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Search stories, models, or specs...</span>
+          </span>
+          <kbd data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-secondary-text dark:text-dark-secondary-text">⌘K</kbd>
+        </button>
+
+        <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+        </button>
+
+        <div class="w-7 h-7 rounded-full bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent flex items-center justify-center shrink-0" title="Maya Lin">
+          <span data-design-text-token="label-xs" class="font-body font-semibold text-label-xs">ML</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Body Shell: Narrow Sidebar + Main Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row min-w-0">
+
+      <!-- B. Narrow Left Sidebar (~180px) -->
+      <aside id="sidebar" class="hidden lg:flex w-full lg:w-[184px] shrink-0 lg:min-h-[1024px] bg-light-surface dark:bg-dark-surface border-b lg:border-b-0 lg:border-r border-light-border dark:border-dark-border flex-col justify-between p-gutter-12" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Workspace Navigation -->
+          <nav aria-label="Workspace" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs uppercase tracking-wider text-light-secondary-text dark:text-dark-secondary-text px-gutter-sm py-1">WORKSPACE</span>
+
+            <a href="#" aria-current="page" class="flex items-center justify-between h-8 px-gutter-sm rounded-sm bg-light-accent dark:bg-dark-accent text-light-primary dark:text-dark-primary transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-body font-medium text-label-sm">Command Center</span>
+              </span>
+            </a>
+
+            <a href="#stories" class="flex items-center justify-between h-8 px-gutter-sm rounded-sm text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Stories</span>
+              </span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text tabular-nums">12</span>
+            </a>
+
+            <a href="#artifacts" class="flex items-center justify-between h-8 px-gutter-sm rounded-sm text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="git-branch" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Artifacts</span>
+              </span>
+            </a>
+
+            <a href="#agents" class="flex items-center justify-between h-8 px-gutter-sm rounded-sm text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="cpu" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Agents</span>
+              </span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-primary dark:text-dark-primary tabular-nums">7/9</span>
+            </a>
+
+            <a href="#governance" class="flex items-center justify-between h-8 px-gutter-sm rounded-sm text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Governance</span>
+              </span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container tabular-nums">4</span>
+            </a>
+
+            <a href="#releases" class="flex items-center justify-between h-8 px-gutter-sm rounded-sm text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="rocket" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Releases</span>
+              </span>
+            </a>
+          </nav>
+
+          <!-- Divider separating workspace nav from connected services -->
+          <div class="border-t border-light-border dark:border-dark-border pt-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs uppercase tracking-wider text-light-secondary-text dark:text-dark-secondary-text px-gutter-sm py-1">CONNECTED</span>
+
+            <div class="flex items-center justify-between h-7 px-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">Jira</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary" title="Synced"></span>
+            </div>
+            <div class="flex items-center justify-between h-7 px-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">GitHub</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary" title="Connected"></span>
+            </div>
+            <div class="flex items-center justify-between h-7 px-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">Snowflake</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary" title="Healthy"></span>
+            </div>
+            <div class="flex items-center justify-between h-7 px-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">dbt Core</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary" title="v1.9"></span>
+            </div>
+            <div class="flex items-center justify-between h-7 px-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">Liquibase</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-light-warning dark:bg-dark-warning" title="2 pending"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex items-center justify-between pt-gutter-12 border-t border-light-border dark:border-dark-border px-gutter-sm">
+          <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-secondary-text dark:text-dark-secondary-text">dbt Core v1.9</span>
+          <i data-lucide="settings" class="w-3.5 h-3.5 text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true"></i>
+        </div>
+      </aside>
+
+      <!-- C. Main Content Area (24px horizontal padding, warm off-white canvas) -->
+      <main class="flex-1 min-w-0 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Contextual Greeting & Status -->
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></span>
+              <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-secondary-text dark:text-dark-secondary-text">Tuesday, 18 June · Production is healthy</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-body font-semibold text-headline-lg text-light-on-surface dark:text-dark-on-surface">Good morning, Maya.</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text">Your data delivery system is moving with confidence.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 h-8 px-gutter-12 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+              <i data-lucide="git-pull-request" class="w-3.5 h-3.5 text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true"></i>
+              <span data-design-text-token="label-sm" class="font-body font-medium text-label-sm">Review PRs</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 h-8 px-gutter-12 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+              <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-sm" class="font-body font-medium text-label-sm">New story</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 Compact KPI Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">Stories</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-body font-semibold text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">12</span>
+              <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-tertiary dark:text-dark-tertiary">8 validated</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">Active agents</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-body font-semibold text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">7 / 9</span>
+              <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-primary dark:text-dark-primary">Parallel</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">Governance</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-body font-semibold text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">4</span>
+              <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-warning dark:text-dark-warning">2 Liquibase</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary-text dark:text-dark-secondary-text">Health</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-body font-semibold text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">99.98%</span>
+              <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-tertiary dark:text-dark-tertiary">Snowflake</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Two-Column Content Layout -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column (7/12): Workstream Pulse & Contextual Notice -->
+          <div class="xl:col-span-7 flex flex-col gap-gutter-md">
+            <section class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm overflow-hidden">
+              <div class="px-gutter-md py-gutter-12 border-b border-light-border dark:border-dark-border flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="headline-sm" class="font-body font-semibold text-headline-sm text-light-on-surface dark:text-dark-on-surface">Workstream pulse</h2>
+                <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-secondary-text dark:text-dark-secondary-text">4 active stories</span>
+              </div>
+
+              <div class="divide-y divide-light-border dark:divide-dark-border">
+                <!-- Row 1: DE-184 -->
+                <div class="workstream-row">
+                  <div class="px-gutter-md py-gutter-12 flex items-center justify-between gap-gutter-12 hover:bg-light-muted/40 dark:hover:bg-dark-muted/40 transition-colors duration-state-change">
+                    <div class="flex items-center gap-gutter-12 min-w-0">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-light-tertiary dark:text-dark-tertiary shrink-0" aria-hidden="true"></i>
+                      <div class="min-w-0 flex flex-col">
+                        <div class="flex items-center gap-gutter-sm">
+                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">DE-184</span>
+                          <span data-design-text-token="body-sm" class="font-body font-medium text-body-sm text-light-on-surface dark:text-dark-on-surface">Revenue recognition</span>
+                        </div>
+                        <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-secondary-text dark:text-dark-secondary-text">fct_revenue_daily · 14 dbt tests passing</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm shrink-0">
+                      <span data-design-text-token="label-xs" class="font-body text-label-xs px-gutter-sm py-0.5 rounded-sm bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">Validated</span>
+                      <button type="button" class="inspect-btn h-7 px-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change" aria-expanded="false">
+                        <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs">Open</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="workstream-detail hidden px-gutter-md py-gutter-sm bg-light-background dark:bg-dark-background border-t border-light-border dark:border-dark-border">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text">Jira Spec ✓ → dbt compile ✓ → Snowflake QA ✓ → Semantic Store synced</span>
+                  </div>
+                </div>
+
+                <!-- Row 2: DE-191 -->
+                <div class="workstream-row">
+                  <div class="px-gutter-md py-gutter-12 flex items-center justify-between gap-gutter-12 hover:bg-light-muted/40 dark:hover:bg-dark-muted/40 transition-colors duration-state-change">
+                    <div class="flex items-center gap-gutter-12 min-w-0">
+                      <i data-lucide="sparkles" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i>
+                      <div class="min-w-0 flex flex-col">
+                        <div class="flex items-center gap-gutter-sm">
+                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">DE-191</span>
+                          <span data-design-text-token="body-sm" class="font-body font-medium text-body-sm text-light-on-surface dark:text-dark-on-surface">Partner attribution</span>
+                        </div>
+                        <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-secondary-text dark:text-dark-secondary-text">int_partner_touchpoints · Agent generating SQL</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm shrink-0">
+                      <span data-design-text-token="label-xs" class="font-body text-label-xs px-gutter-sm py-0.5 rounded-sm bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent">In progress</span>
+                      <button type="button" class="inspect-btn h-7 px-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change" aria-expanded="false">
+                        <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs">Inspect</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="workstream-detail hidden px-gutter-md py-gutter-sm bg-light-background dark:bg-dark-background border-t border-light-border dark:border-dark-border">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text">Spec v1.2 ✓ → Spec-to-SQL Agent (82%) → Pending dbt test</span>
+                  </div>
+                </div>
+
+                <!-- Row 3: DE-176 -->
+                <div class="workstream-row">
+                  <div class="px-gutter-md py-gutter-12 flex items-center justify-between gap-gutter-12 hover:bg-light-muted/40 dark:hover:bg-dark-muted/40 transition-colors duration-state-change">
+                    <div class="flex items-center gap-gutter-12 min-w-0">
+                      <i data-lucide="shield-alert" class="w-4 h-4 text-light-warning dark:text-dark-warning shrink-0" aria-hidden="true"></i>
+                      <div class="min-w-0 flex flex-col">
+                        <div class="flex items-center gap-gutter-sm">
+                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">DE-176</span>
+                          <span data-design-text-token="body-sm" class="font-body font-medium text-body-sm text-light-on-surface dark:text-dark-on-surface">Customer identity</span>
+                        </div>
+                        <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-secondary-text dark:text-dark-secondary-text">dim_customer_unified · Liquibase DDL #89</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm shrink-0">
+                      <span data-design-text-token="label-xs" class="font-body text-label-xs px-gutter-sm py-0.5 rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container">Needs review</span>
+                      <button type="button" class="inspect-btn h-7 px-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change" aria-expanded="false">
+                        <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs">Review</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="workstream-detail hidden px-gutter-md py-gutter-sm bg-light-background dark:bg-dark-background border-t border-light-border dark:border-dark-border">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text">Adds composite surrogate key to Snowflake PROD_ANALYTICS.DIM_CUSTOMER</span>
+                  </div>
+                </div>
+
+                <!-- Row 4: DE-198 -->
+                <div class="workstream-row">
+                  <div class="px-gutter-md py-gutter-12 flex items-center justify-between gap-gutter-12 hover:bg-light-muted/40 dark:hover:bg-dark-muted/40 transition-colors duration-state-change">
+                    <div class="flex items-center gap-gutter-12 min-w-0">
+                      <i data-lucide="file-text" class="w-4 h-4 text-light-secondary-text dark:text-dark-secondary-text shrink-0" aria-hidden="true"></i>
+                      <div class="min-w-0 flex flex-col">
+                        <div class="flex items-center gap-gutter-sm">
+                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">DE-198</span>
+                          <span data-design-text-token="body-sm" class="font-body font-medium text-body-sm text-light-on-surface dark:text-dark-on-surface">Enterprise churn cohorts</span>
+                        </div>
+                        <span data-design-text-token="label-xs" class="font-body text-label-xs text-light-secondary-text dark:text-dark-secondary-text">mart_churn_cohorts · Spec drafted from Jira</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm shrink-0">
+                      <span data-design-text-token="label-xs" class="font-body text-label-xs px-gutter-sm py-0.5 rounded-sm bg-light-muted dark:bg-dark-muted text-light-secondary-text dark:text-dark-secondary-text">Spec ready</span>
+                      <button type="button" class="inspect-btn h-7 px-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change" aria-expanded="false">
+                        <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs">Open</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="workstream-detail hidden px-gutter-md py-gutter-sm bg-light-background dark:bg-dark-background border-t border-light-border dark:border-dark-border">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text">Ready to dispatch Spec-to-SQL and dbt Test agents.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Contextual Notice (Soft gray background, concise explanation) -->
+            <div class="rounded bg-light-muted dark:bg-dark-muted border border-light-border dark:border-dark-border px-gutter-md py-gutter-12 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-12 min-w-0">
+                <i data-lucide="info" class="w-4 h-4 text-light-secondary-text dark:text-dark-secondary-text shrink-0" aria-hidden="true"></i>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                  2 Liquibase schema migrations are staged for the <span class="font-mono text-mono-xs">17:00 UTC</span> Snowflake release window.
+                </p>
+              </div>
+              <a href="#governance" data-design-text-token="label-sm" class="font-body font-medium text-label-sm text-light-primary dark:text-dark-primary hover:underline shrink-0">Review</a>
+            </div>
+          </div>
+
+          <!-- Right Column (5/12): Agent Activity + Contextual AI Assistant -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-md">
+
+            <!-- Agent Activity Card -->
+            <section class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="headline-sm" class="font-body font-semibold text-headline-sm text-light-on-surface dark:text-dark-on-surface">Agent activity</h2>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text">7 running</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-12">
+                <!-- Progress Item 1 -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Spec-to-SQL · <span class="font-mono text-mono-xs">DE-191</span></span>
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-primary dark:text-dark-primary tabular-nums">82%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-light-muted dark:bg-dark-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 82%;"></div>
+                  </div>
+                </div>
+
+                <!-- Progress Item 2 -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">dbt Test Runner · <span class="font-mono text-mono-xs">DE-184</span></span>
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-tertiary dark:text-dark-tertiary tabular-nums">100%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-light-muted dark:bg-dark-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="width: 100%;"></div>
+                  </div>
+                </div>
+
+                <!-- Progress Item 3 -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Semantic Store Sync</span>
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text tabular-nums">64%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-light-muted dark:bg-dark-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 64%;"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Contextual AI Assistant Space -->
+            <section aria-label="FORMA Assistant" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm flex flex-col">
+              <div class="px-gutter-md py-gutter-12 border-b border-light-border dark:border-dark-border flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                  <h2 data-design-text-token="headline-sm" class="font-body font-semibold text-headline-sm text-light-on-surface dark:text-dark-on-surface">FORMA Assistant</h2>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-secondary-text dark:text-dark-secondary-text">Northstar</span>
+              </div>
+
+              <div id="chat-messages" class="p-gutter-md flex flex-col gap-gutter-12">
+                <div class="rounded bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border p-gutter-12 flex flex-col gap-gutter-sm">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">
+                    <span class="font-mono text-mono-xs text-light-primary dark:text-dark-primary">DE-176</span> adds a non-breaking surrogate key to <span class="font-mono text-mono-xs">dim_customer_unified</span>. All 18 downstream dbt models compile cleanly.
+                  </p>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" class="h-7 px-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+                      <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs">Approve DDL</span>
+                    </button>
+                    <button type="button" class="h-7 px-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-muted dark:hover:bg-dark-muted transition-colors duration-state-change">
+                      <span data-design-text-token="label-xs" class="font-body font-medium text-label-xs">View lineage</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="chat-form" class="p-gutter-12 border-t border-light-border dark:border-dark-border flex items-center gap-gutter-sm">
+                <input id="chat-input" type="text" placeholder="Ask about stories, dbt models, or agents..." class="flex-1 h-9 px-gutter-12 rounded-sm bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-secondary-text dark:placeholder:text-dark-secondary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary">
+                <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change shrink-0">
+                  <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </form>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Light mode default (Axiom Command Center), Dark mode supported via toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      try {
+        if (localStorage.getItem('forma-axiom-theme') === 'dark') htmlEl.classList.add('dark');
+      } catch (e) {}
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          htmlEl.classList.toggle('dark');
+          try {
+            localStorage.setItem('forma-axiom-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      // Mobile sidebar toggle
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const sidebar = document.getElementById('sidebar');
+      if (mobileToggle && sidebar) {
+        mobileToggle.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      // Progressive disclosure on workstream rows
+      document.querySelectorAll('.inspect-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.workstream-row');
+          const detail = row.querySelector('.workstream-detail');
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          detail.classList.toggle('hidden');
+        });
+      });
+
+      // Contextual AI Assistant prompt submission
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatMessages = document.getElementById('chat-messages');
+      if (chatForm && chatInput && chatMessages) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = chatInput.value.trim();
+          if (!text) return;
+          const userMsg = document.createElement('div');
+          userMsg.className = 'rounded bg-light-muted dark:bg-dark-muted px-gutter-12 py-gutter-sm self-end max-w-[90%]';
+          userMsg.innerHTML = `<p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></p>`;
+          userMsg.querySelector('p').textContent = text;
+          chatMessages.appendChild(userMsg);
+
+          const aiMsg = document.createElement('div');
+          aiMsg.className = 'rounded bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border p-gutter-12';
+          aiMsg.innerHTML = `<p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Analyzed <span class="font-mono text-mono-xs">dbt Core</span> manifest and Snowflake lineage for your request. Ready to stage in Development Studio.</p>`;
+          chatMessages.appendChild(aiMsg);
+          chatInput.value = '';
+        });
+      }
+    });
+  </script>
+
+
+</body></html>
